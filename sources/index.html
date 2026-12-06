@@ -1,4 +1,6 @@
 
+
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -14,6 +16,7 @@
       
       
       
+      
         <link rel="prev" href="../install/">
       
       
@@ -24,7 +27,7 @@
       
       
       <link rel="icon" href="../images/favicon.png">
-      <meta name="generator" content="zensical-0.1.0">
+      <meta name="generator" content="zensical-0.1.5">
     
     
       
@@ -35,12 +38,13 @@
       
         
       
-      <link rel="stylesheet" href="../assets/stylesheets/modern/main.4ab2de0c.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.5cb9f1ba.min.css">
       
         
           
         
         <link rel="stylesheet" href="../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
       
       
 
@@ -609,6 +613,14 @@
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>datalink<span class="w"> </span>vdl2<span class="w"> </span>airspy://0?center_freq<span class="o">=</span><span class="m">136</span>.85M<span class="p">&amp;</span><span class="nv">sample_rate</span><span class="o">=</span>6M
 </span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>datalink<span class="w"> </span>hfdl<span class="w"> </span>hackrf://0?center_freq<span class="o">=</span>10M<span class="p">&amp;</span><span class="nv">sample_rate</span><span class="o">=</span>8M
 </span></code></pre></div>
+<p>For Airspy VDL2 reception, the default is manual gain <code>50</code> in sensitivity mode.
+The current Desperado driver maps the nominal 0–50 gain control to Airspy presets
+0–21; these values are not calibrated RF gain in dB. For example, <code>gain=35</code> selects
+preset 14, <code>gain=45</code> selects 18, and <code>gain=50</code> selects the maximum preset 21.
+Try higher values if needed, but compare decoded traffic rather than assuming
+maximum gain is best: strong nearby transmitters can overload the receiver.
+Antenna placement and aircraft-cabin attenuation can dominate reception.
+Bias tee defaults to off; only enable it when the antenna system needs DC power.</p>
 <p>Common parameters are <code>name</code>, <code>center_freq</code>/<code>freq</code>, <code>sample_rate</code>/<code>rate</code>, <code>channel</code>/<code>channels</code>, <code>format</code>/<code>iq_format</code>, <code>gain</code>, <code>bias_tee</code>, <code>amp_enable</code>/<code>rf_amp</code>, <code>rf_gain</code>, <code>lna_gain</code>/<code>if_gain</code>, <code>mixer_gain</code>, and <code>vga_gain</code>/<code>bb_gain</code>.</p>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
@@ -717,7 +729,8 @@
       <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["content.code.annotate","content.code.copy","navigation.expand","navigation.footer","navigation.indexes","search.highlight","search.suggest"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../assets/javascripts/bundle.d31f0ffa.min.js"></script>
+      <script src="../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      
       
     
   </body>
